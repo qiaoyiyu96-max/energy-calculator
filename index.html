@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>每日能量计算器</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 20px 16px 32px;
+    }
+
+    .header {
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #1677ff;
+      background: #eaf3ff;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0 0 8px 0;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 14px 0;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      height: 46px;
+      border: 1px solid #d9dfe8;
+      border-radius: 12px;
+      padding: 0 14px;
+      font-size: 16px;
+      background: #fff;
+      color: #222;
+      outline: none;
+    }
+
+    .input:focus,
+    .select:focus {
+      border-color: #1677ff;
+      box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.08);
+    }
+
+    .btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 14px;
+      background: #1677ff;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .result {
+      display: none;
+      background: #f7fbff;
+      border: 1px solid #d6e8ff;
+      border-radius: 14px;
+      padding: 14px 14px 10px;
+      margin-top: 16px;
+    }
+
+    .result-item {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #222;
+    }
+
+    .result-item strong {
+      color: #111;
+    }
+
+    .highlight {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1677ff;
+    }
+
+    .warn {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #fff7e8;
+      color: #ad6800;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.8;
+    }
+
+    .desc p {
+      margin: 0 0 8px 0;
+    }
+
+    .desc ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+    }
+
+    .desc li {
+      margin-bottom: 8px;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: #999;
+      line-height: 1.7;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding-top: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <div class="tag">微信 H5 单页版</div>
+      <h1 class="title">每日能量计算器（减少30%）</h1>
+      <p class="subtitle">
+        输入性别、年龄、身高、体重和活动水平，自动计算基础代谢率、总能量消耗，以及减少30%后的目标能量。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">基本信息</h2>
+
+      <div class="field">
+        <label for="sex">性别</label>
+        <select id="sex" class="select">
+          <option value="male">男</option>
+          <option value="female">女</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="age">年龄（岁）</label>
+        <input id="age" class="input" type="number" inputmode="numeric" placeholder="例如：35" />
+      </div>
+
+      <div class="field">
+        <label for="height">身高（cm）</label>
+        <input id="height" class="input" type="number" inputmode="decimal" placeholder="例如：170" />
+      </div>
+
+      <div class="field">
+        <label for="weight">体重（kg）</label>
+        <input id="weight" class="input" type="number" inputmode="decimal" placeholder="例如：85" />
+      </div>
+
+      <div class="field">
+        <label for="activity">活动水平</label>
+        <select id="activity" class="select">
+          <option value="1.2">久坐少动（1.2）</option>
+          <option value="1.375">轻度活动（1.375）</option>
+          <option value="1.55">中度活动（1.55）</option>
+          <option value="1.725">高度活动（1.725）</option>
+          <option value="1.9">非常高活动（1.9）</option>
+        </select>
+      </div>
+
+      <button class="btn" type="button" onclick="calculateEnergy()">立即计算</button>
+
+      <div id="result" class="result"></div>
+    </div>
+
+    <div class="card desc">
+      <h2 class="section-title">计算流程</h2>
+      <p>1. 使用 Mifflin–St Jeor 公式计算 BMR（基础代谢率）</p>
+      <p>男性：10 × 体重(kg) + 6.25 × 身高(cm) - 5 × 年龄 + 5</p>
+      <p>女性：10 × 体重(kg) + 6.25 × 身高(cm) - 5 × 年龄 - 161</p>
+      <p>2. 计算 TDEE（总能量消耗）</p>
+      <p>TDEE = BMR × 活动系数</p>
+      <p>3. 计算目标能量</p>
+      <p>目标能量 = TDEE × 0.7，即在总能量基础上减少30%</p>
+    </div>
+
+    <div class="card desc">
+      <h2 class="section-title">活动强度定义</h2>
+      <ul>
+        <li><strong>久坐少动（1.2）</strong>：日常以坐着为主，几乎不运动；办公室工作、学习为主，步行和体力活动较少。</li>
+        <li><strong>轻度活动（1.375）</strong>：每周约 1–3 天轻度运动；如散步、轻松骑车、简单家务、少量锻炼。</li>
+        <li><strong>中度活动（1.55）</strong>：每周约 3–5 天中等强度运动；如快走、慢跑、健身操、规律锻炼。</li>
+        <li><strong>高度活动（1.725）</strong>：每周约 6–7 天较高频运动，或日常工作本身体力活动较多。</li>
+        <li><strong>非常高活动（1.9）</strong>：高强度训练人群，或重体力劳动者，同时伴随频繁运动。</li>
+      </ul>
+    </div>
+
+    <div class="footer-note">
+      本工具仅用于能量估算，临床应用时应结合个体耐受、术后阶段及营养评估综合判断。
+    </div>
+  </div>
+
+  <script>
+    function calculateEnergy() {
+      var sex = document.getElementById("sex").value;
+      var age = parseFloat(document.getElementById("age").value);
+      var height = parseFloat(document.getElementById("height").value);
+      var weight = parseFloat(document.getElementById("weight").value);
+      var activity = parseFloat(document.getElementById("activity").value);
+      var result = document.getElementById("result");
+
+      if (isNaN(age) || isNaN(height) || isNaN(weight) || age <= 0 || height <= 0 || weight <= 0) {
+        result.style.display = "block";
+        result.innerHTML = '<div class="result-item">请输入正确的年龄、身高和体重。</div>';
+        return;
+      }
+
+      var bmr;
+      if (sex === "male") {
+        bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+      } else {
+        bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+      }
+
+      var tdee = bmr * activity;
+      var target = tdee * 0.7;
+      var bmi = weight / ((height / 100) * (height / 100));
+
+      var activityText = "";
+      if (activity == 1.2) {
+        activityText = "久坐少动";
+      } else if (activity == 1.375) {
+        activityText = "轻度活动";
+      } else if (activity == 1.55) {
+        activityText = "中度活动";
+      } else if (activity == 1.725) {
+        activityText = "高度活动";
+      } else if (activity == 1.9) {
+        activityText = "非常高活动";
+      }
+
+      var warningText = "";
+      if ((sex === "female" && target < 1200) || (sex === "male" && target < 1500)) {
+        warningText = '<div class="warn">提示：减少30%后目标能量较低，建议结合营养师评估，必要时根据蛋白摄入、术后阶段及个体耐受情况进一步调整。</div>';
+      }
+
+      result.style.display = "block";
+      result.innerHTML =
+        '<div class="result-item"><strong>BMI：</strong>' + bmi.toFixed(1) + ' kg/m²</div>' +
+        '<div class="result-item"><strong>BMR（基础代谢率）：</strong>' + Math.round(bmr) + ' kcal/天</div>' +
+        '<div class="result-item"><strong>活动水平：</strong>' + activityText + '（系数 ' + activity + '）</div>' +
+        '<div class="result-item"><strong>TDEE（总能量消耗）：</strong>' + Math.round(tdee) + ' kcal/天</div>' +
+        '<div class="result-item highlight"><strong>减少30%后目标能量：</strong>' + Math.round(target) + ' kcal/天</div>' +
+        warningText;
+    }
+  </script>
+</body>
+</html>
